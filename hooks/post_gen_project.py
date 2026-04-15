@@ -14,6 +14,7 @@ Step values (*/2) and comma-lists (1,3) are not supported.
 from __future__ import annotations
 
 import datetime
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -49,6 +50,18 @@ SOFTWARE.
 """
 
 _FIELD_NAMES = ["Minute", "Hour", "Day", "Month"]
+
+
+def _find_uv() -> str:
+    """Resolve the absolute path to the uv executable.
+
+    Raises RuntimeError if uv is not found — uv is required to use the project.
+    """
+    uv = shutil.which("uv")
+    if uv is None:
+        msg = "uv not found on PATH; install uv (https://docs.astral.sh/uv/) before generating a project"
+        raise RuntimeError(msg)
+    return uv
 
 
 def _parse_cron(cron: str) -> list[dict[str, int]]:
@@ -99,6 +112,9 @@ def _interval_xml(entries: list[dict[str, int]]) -> str:
 def write_plist() -> None:
     """Generate the launchd plist in scheduler/."""
     entries = _parse_cron(CRON_SCHEDULE)
+    if not entries:
+        msg = f"Cron weekday range produced no entries: {CRON_SCHEDULE!r}"
+        raise ValueError(msg)
     interval = _interval_xml(entries)
     project_dir = Path.cwd().resolve()
     log_dir = Path.home() / "Library" / "Logs" / PROJECT_SLUG
@@ -114,8 +130,7 @@ def write_plist() -> None:
         f"\t<string>{label}</string>",
         "\t<key>ProgramArguments</key>",
         "\t<array>",
-        "\t\t<string>/usr/bin/env</string>",
-        "\t\t<string>uv</string>",
+        f"\t\t<string>{_find_uv()}</string>",
         "\t\t<string>run</string>",
         "\t\t<string>pipeline</string>",
         "\t\t<string>run</string>",
@@ -179,7 +194,7 @@ def main() -> None:
         write_license()
         init_git()
         print_next_steps()
-    except (subprocess.CalledProcessError, ValueError) as e:
+    except (subprocess.CalledProcessError, ValueError, RuntimeError) as e:
         print(f"Error during post-generation setup: {e}", file=sys.stderr)
         sys.exit(1)
 
