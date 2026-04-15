@@ -2,12 +2,23 @@
     "version": "0.2.0",
     "configurations": [
         {
-            "name": "FastAPI: Debug {{cookiecutter.project_name}}",
+            "name": "Pipeline: Run",
             "type": "debugpy",
             "request": "launch",
-            "module": "uvicorn",
-            "args": ["src.main:app", "--reload", "--host", "0.0.0.0", "--port", "{{cookiecutter.port}}"],
-            "jinja": true,
+            "module": "pipeline",
+            "args": ["run"],
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal",
+            "justMyCode": true
+        },
+        {
+            "name": "Pipeline: Dry Run",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "pipeline",
+            "args": ["run", "--dry-run"],
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal",
             "justMyCode": true
         }
     ]

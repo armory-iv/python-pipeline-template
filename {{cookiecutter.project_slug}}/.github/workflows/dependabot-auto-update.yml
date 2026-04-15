@@ -1,4 +1,4 @@
-name: Dependabot Auto-Update Branch
+{% raw %}name: Dependabot Auto-Update Branch
 
 on:
   push:
@@ -26,3 +26,4 @@ jobs:
           while read -r pr; do
             gh pr update-branch "$pr" --repo "$GITHUB_REPOSITORY" || true
           done
+{% endraw %}

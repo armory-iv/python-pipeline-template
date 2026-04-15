@@ -1,4 +1,4 @@
-name: Dependabot Auto-Merge
+{% raw %}name: Dependabot Auto-Merge
 
 on:
   pull_request:
@@ -27,3 +27,4 @@ jobs:
         env:
           PR_URL: ${{ github.event.pull_request.html_url }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+{% endraw %}

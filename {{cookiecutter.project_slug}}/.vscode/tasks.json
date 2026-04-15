@@ -18,9 +18,22 @@
             "problemMatcher": []
         },
         {
-            "label": "Check API Health",
+            "label": "Run Pipeline",
             "type": "shell",
-            "command": "curl -i localhost:{{cookiecutter.port}}/api/v1/health",
+            "command": "uv run pipeline run",
+            "problemMatcher": [],
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": true,
+                "panel": "dedicated"
+            },
+            "group": { "kind": "build", "isDefault": false }
+        },
+        {
+            "label": "Dry Run Pipeline",
+            "type": "shell",
+            "command": "uv run pipeline run --dry-run",
             "problemMatcher": [],
             "presentation": {
                 "echo": true,
@@ -31,19 +44,6 @@
                 "clear": true
             },
             "group": { "kind": "test", "isDefault": false }
-        },
-        {
-            "label": "Run Server",
-            "type": "shell",
-            "command": "uv run uvicorn src.main:app --reload --host 0.0.0.0 --port {{cookiecutter.port}}",
-            "problemMatcher": [],
-            "presentation": {
-                "echo": true,
-                "reveal": "always",
-                "focus": true,
-                "panel": "dedicated"
-            },
-            "group": { "kind": "build", "isDefault": false }
         }
     ]
 }
