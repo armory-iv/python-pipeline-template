@@ -1,0 +1,36 @@
+# {{cookiecutter.project_name}} — development commands
+
+install:
+    uv sync --all-groups
+
+run:
+    uv run pipeline run
+
+lint:
+    uv run pre-commit run --all-files
+
+test:
+    uv run pytest tests/ -v --cov=src --cov-report=term-missing
+
+coverage:
+    uv run coverage run -m pytest tests/ -v --cov=src --cov-report=html
+
+version-check:
+    uv run cz bump --dry-run --yes || [ $? -eq 21 ]
+
+schedule:
+    mkdir -p $HOME/Library/Logs/{{cookiecutter.project_slug}}
+    cp scheduler/com.{{cookiecutter.github_username}}.{{cookiecutter.project_slug}}.plist $HOME/Library/LaunchAgents/com.{{cookiecutter.github_username}}.{{cookiecutter.project_slug}}.plist
+    launchctl load $HOME/Library/LaunchAgents/com.{{cookiecutter.github_username}}.{{cookiecutter.project_slug}}.plist
+    @echo "Scheduled: com.{{cookiecutter.github_username}}.{{cookiecutter.project_slug}}"
+
+unschedule:
+    launchctl unload $HOME/Library/LaunchAgents/com.{{cookiecutter.github_username}}.{{cookiecutter.project_slug}}.plist
+    rm -f $HOME/Library/LaunchAgents/com.{{cookiecutter.github_username}}.{{cookiecutter.project_slug}}.plist
+    @echo "Unscheduled: com.{{cookiecutter.github_username}}.{{cookiecutter.project_slug}}"
+
+schedule-status:
+    launchctl list | grep {{cookiecutter.project_slug}} || echo "Not scheduled"
+
+logs:
+    tail -f $HOME/Library/Logs/{{cookiecutter.project_slug}}/stdout.log
