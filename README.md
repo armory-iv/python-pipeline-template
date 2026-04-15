@@ -20,7 +20,7 @@ A cookiecutter template for general-purpose Python automation pipelines.
 ## Usage
 
 ```bash
-cookiecutter gh:your-github-username/python-pipeline-template
+cookiecutter gh:armory-iv/python-pipeline-template
 ```
 
 ### Variables
